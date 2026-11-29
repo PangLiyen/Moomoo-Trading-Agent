@@ -46,10 +46,13 @@ REGIME SPY 717.13 vs SMA60 722.0821 -> BLOCKED
 OBSERVE-ONLY  entries disabled: no demonstrated edge on train or test, gross or net; holdout observation only
 ... five symbols: no setup (failing conditions named)
 COVERAGE COVERED: 1 of 1 slots, 0 gap(s), longest 0s
-ledger: 14 records, intact=True, tip=8f53b975e10c11d2...
+ledger: 14 records, intact=True, tip=<16 hex chars>...
 ```
 
-and exits 0. Output goes to a temporary directory; `DEMO_KEEP=1` keeps it.
+and exits 0. The fixture ledger's tip depends on the commit hash pinned in its
+genesis record, so it changes when the repository does; the live ledger's 152
+records and their tip do not. Output goes to a temporary directory;
+`DEMO_KEEP=1` keeps it.
 
 ## Regenerate the dashboard
 
@@ -58,12 +61,13 @@ python3 tools/build_dashboard.py --ledger logs/decisions_live.jsonl --out report
 ```
 
 Writes one self-contained HTML file (no scripts, no external requests, no
-network). On the live ledger it renders six panels across 152 records and
-**cuts every series at the seven recorded coverage gaps** — the 2026-11-23
-equity and d_atr lines are seven segments, not one line drawn across the
-12:59–15:50 hole. If chain verification fails it renders the failure and no
-panel at all. Exit code 1 on a failed chain. Six tests assert on the generated
-HTML (`tests/test_dashboard.py`).
+network). On an unchanged ledger the only thing that differs between runs is
+the embedded "verified at" timestamp. On the live ledger it renders six panels
+across 152 records and **cuts every series at the seven recorded coverage
+gaps** — the 2026-11-23 equity and d_atr lines are seven segments, not one
+line drawn across the 12:59–15:50 hole. If chain verification fails it renders
+the failure and no panel at all. Exit code 1 on a failed chain. Six tests
+assert on the generated HTML (`tests/test_dashboard.py`).
 
 ## What a judge can and cannot run
 

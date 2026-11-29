@@ -16,7 +16,7 @@ reason entries are disabled, `COVERAGE COVERED: 1 of 1 slots`, and a chain
 report with `"intact": true`.
 
 The live record is bigger than the fixture cycle:
-`python3 tools/verify_chain.py` → 152 records on 2026-11-23;
+`python3 tools/verify_chain.py` → 152 records spanning 2026-11-20 and 11-23;
 `python3 tools/build_dashboard.py --ledger logs/decisions_live.jsonl --out
 reports/dashboard.html` → the six-panel page.
 

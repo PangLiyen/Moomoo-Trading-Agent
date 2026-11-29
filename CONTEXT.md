@@ -5,15 +5,26 @@ file holds the *state*: what has been decided, what has been measured, what is
 still open, and why things are the way they are. Written so that someone — or
 some agent — with no access to the planning conversation can continue.
 
-Last updated: 2026-11-20, end of the Session 00 capability probe.
+Last updated: 2026-11-29, submission build.
+
+> **Status.** Sections 7–8 were written on 2026-11-20 and are kept as
+> history. Where they describe "next build steps", those steps were largely
+> built on 2026-11-23; where they ask questions, several are answered in
+> `docs/AUDIT_FINDINGS.md`. The engine has **never been deployed to Qoder
+> Cloud Agents and no schedule exists** — it has only been run locally, by
+> hand, in observe-only mode (13 cycles on 2026-11-23, then nothing). The
+> account's only fills are capability probes and a manual MU purchase; there
+> are zero strategy trades.
 
 ---
 
 ## 1. What this is
 
 Team entry in the **2026 Moomoo x Qoder AI Trading Agent Challenge**: an AI
-paper-trading agent running on Qoder Cloud Agents against the Moomoo OpenAPI
-MCP connector. Final in Singapore.
+paper-trading agent built around the Moomoo OpenAPI MCP connector, designed
+to run on a scheduled Qoder runtime. In this submission it ran locally in
+observe-only mode; no Cloud Agents deployment or Forward Mode schedule was
+ever created.
 
 Competition account: **`5832647`**, $100,000 paper, US market.
 

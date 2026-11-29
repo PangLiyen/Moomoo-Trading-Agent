@@ -27,9 +27,9 @@ estimate of it, in both directions, and a poor reason to change what we trade.
 | Criterion | Weight | Where we are | Estimate |
 |---|---|---|---|
 | Strategy & risk design | 30% | Pre-committed spec, invalidation on three published conditions, 322 tests, self-commissioned audit publishing 40 defects, train/test overfitting demonstration, crisis-sourced correlation tightening | **strong, 25–28** |
-| **Qoder & Cloud Agent usage** | **30%** | **Nothing deployed.** No Cloud Agents runtime, no multi-agent orchestration, no Forward Mode schedule, no Slack delivery, no dashboard, no packaged skills | **weak, 5–10** |
+| **Qoder & Cloud Agent usage** | **30%** | **Nothing deployed or scheduled.** Two probe agents and one probe session exist in Cloud Agents; 0 deployments, 0 scheduled tasks. No multi-agent orchestration, no Forward Mode schedule, no Slack delivery. A dashboard is now generated from the ledger | **weak, 5–10** |
 | Risk-adjusted return | 25% | Zero strategy trades. Strategy has no measured edge and is invalidated | **weak, 5–10** |
-| Reusability & documentation | 15% | Eleven documents, a runbook, reproducible analysis scripts — **but no slides and no packaged skills**, both named in the criterion | **good, 9–12** |
+| Reusability & documentation | 15% | Eleven documents, a runbook, reproducible analysis scripts, a generated dashboard, and a deck — **no packaged skills** | **good, 10–13** |
 
 **The single largest gap is not P&L. It is the 30% for Qoder usage, where we
 are close to zero.**
@@ -61,6 +61,12 @@ From the handbook, quoted in our brief:
 Named, cheap, and unbuilt.
 
 ## 5. Plan, ordered by points per hour
+
+**Status as of 2026-11-29 — this section is the 2026-11-23 plan, kept as
+written.** Of the six items, only item 4 (the dashboard) was built. Items 1,
+2, 3, 5 and 6 were not: nothing was deployed to Cloud Agents, no schedule was
+created, no message was routed to a chat channel, no multi-agent split ran,
+and no skill was packaged. The plan below is intent, not record.
 
 ### Tonight, alongside the live session
 1. **Qoder Cloud Agents deployment.** Vault credential, repo clone, engine

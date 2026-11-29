@@ -1,4 +1,7 @@
 # Runtime. Deliberately minimal — the engine core is stdlib plus a YAML parser.
 # Every dependency added here is a dependency a judge has to trust, and the
 # deterministic layer is the part of this project least worth outsourcing.
-PyYAML>=6.0
+pyyaml>=6.0
+
+# Test runner only; not imported by the engine.
+pytest>=8.0

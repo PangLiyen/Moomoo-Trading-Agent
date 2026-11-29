@@ -4,11 +4,16 @@ __pycache__/
 .DS_Store
 
 # Operator inputs, rebuilt every cycle from broker responses. Never source.
+# Anchored to the repo root, so committed fixtures/ may use the same names.
 inputs/
-acct.json
-positions.json
-orders.json
-quotes.json
+/acct.json
+/positions.json
+/orders.json
+/quotes.json
 
 # Order intents awaiting human approval, and anything written from them.
 outbox*/
+
+# Older drafts and a superseded engine snapshot from 2026-11-20/21;
+# present in history at 0a91ffc, not purged (the ledger pins commit SHAs).
+Claude outputs/

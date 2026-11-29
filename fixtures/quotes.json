@@ -1,0 +1,27 @@
+{
+  "US.SPY": {
+    "bid": 717.12,
+    "ask": 717.14,
+    "book_age_seconds": 5.0
+  },
+  "US.QQQ": {
+    "bid": 646.73,
+    "ask": 646.75,
+    "book_age_seconds": 5.0
+  },
+  "US.IWM": {
+    "bid": 264.97,
+    "ask": 264.99,
+    "book_age_seconds": 5.0
+  },
+  "US.XLF": {
+    "bid": 55.59,
+    "ask": 55.61,
+    "book_age_seconds": 5.0
+  },
+  "US.XLE": {
+    "bid": 60.93,
+    "ask": 60.95,
+    "book_age_seconds": 5.0
+  }
+}

@@ -102,14 +102,17 @@ a mirage.
 
 To test our own measurement out of sample, and to demonstrate the risk system
 on live data rather than replayed bars. The simulation says this system loses
-0.188% with 0.210% max drawdown over nine sessions; the live run is the test
-of whether that description holds.
+0.188% with 0.210% max drawdown over nine sessions; a live run would test
+whether that description holds. It did not get that far: the live session of
+2026-11-23 ran 13 observe-only cycles and placed no orders — the entry gate
+refused every signal, so the P&L description is untested, not confirmed.
 
 A strategy known to be edgeless is the better instrument for that purpose:
 there is nothing to hope for, so there is nothing to fudge.
 
 **Verification:** `docs/PRE_REGISTRATION.md`, seven numbered predictions
-committed before deployment.
+committed before any deployment. No deployment followed; the live session
+ran observe-only and placed no orders.
 
 ## A5. How is position size determined?
 

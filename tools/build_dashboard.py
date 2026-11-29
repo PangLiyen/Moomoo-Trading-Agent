@@ -52,6 +52,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 from engine.config import RiskConfig  # noqa: E402
 from engine.ledger import Ledger  # noqa: E402
 import agent_attribution  # noqa: E402
+from register_count import read_findings  # noqa: E402
 
 # The conditions dict comes off the wire in no fixed order; the first failure
 # must be chosen by the rule's order, not by dict insertion order.
@@ -555,35 +556,6 @@ verified at {html.escape(str(report.get('verified_at_utc')))} (build time)
 <th>total_asset at detection</th><th>action</th></tr>
 {inc_rows or '<tr><td colspan="5">none</td></tr>'}</table>
 </section>"""
-
-
-def read_findings(path: Path) -> dict | None:
-    if not path.exists():
-        return None
-    text = path.read_text(encoding="utf-8")
-    last: dict[str, str] = {}
-    order: list[str] = []
-    for line in text.splitlines():
-        m = re.match(r"\|\s*(N\d+|P-[a-z])\s*\|", line)
-        if not m:
-            continue
-        fid = m.group(1)
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if fid not in last:
-            order.append(fid)
-        last[fid] = cells[-1]
-    open_ = [f for f in order if last[f].startswith("**Open")]
-    closed = [f for f in order
-              if last[f].startswith("**Closed") or last[f].startswith("**Fixed")]
-    other = [f for f in order if f not in open_ and f not in closed]
-    # The register keeps its own history ("stands at 33", "34", ...); the
-    # current claim is the last one written.
-    claims = re.findall(r"register stands at \*\*(\d+)\*\*", text)
-    prose = int(claims[-1]) if claims else None
-    return {"total": len(order), "open": open_, "closed": closed,
-            "other": other, "prose_total": prose,
-            "n_ids": sum(1 for f in order if f.startswith("N")),
-            "p_ids": sum(1 for f in order if f.startswith("P-"))}
 
 
 def panel_findings(path: Path) -> str:

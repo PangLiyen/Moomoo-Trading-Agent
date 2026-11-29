@@ -53,9 +53,10 @@ python3 tools/build_dashboard.py --ledger logs/decisions_live.jsonl --out report
 ```
 
 `./tools/demo.sh` runs a full decision cycle against committed fixtures
-(`fixtures/`, clock pinned to 2026-11-19 15:50 ET): regime blocked, five
-`no setup` verdicts, observe-only, coverage 1 of 1, 14 records, chain intact.
-It writes to a temporary directory and leaves the repository untouched.
+(`fixtures/`, clock pinned to 2026-11-13 15:50 ET): regime passing, five
+`no setup` verdicts on the entry conditions, observe-only, coverage 1 of 1, 14
+records, chain intact. It writes to a temporary directory and leaves the
+repository untouched.
 
 ## What the ledger contains — and what it does not
 
@@ -66,11 +67,13 @@ that exist are the 11-20 API capability probes, documented in
 placed by an unidentified second actor, whose detection and penny-exact
 reconciliation are in
 [docs/INCIDENT_2026-11-23_FOREIGN_WRITER.md](docs/INCIDENT_2026-11-23_FOREIGN_WRITER.md).
-The engine's own P&L is $0.00 because it never traded; account equity moved
-from $99,990.76 to $99,991.54 across the observed window, and the gap between
-that and the engine's $0.00 is the manual and foreign activity, itemised in
-[docs/RESULTS.md](docs/RESULTS.md) §2–3. The MU position is still open and is
-excluded from the engine's sizing basis.
+Strategy P&L is $0.00 because no strategy order was placed — but the engine's
+submission path is not cost-free: the probe orders it carried lost $7.23
+realised, and the account also carries $2.01 of foreign ANT loss. From
+$100,000.000 to the $99,990.765 the 11-23 record opened at, every fill is
+itemised to the half-cent in [docs/RESULTS.md](docs/RESULTS.md) §2–3. Account
+equity moved on its own to $99,991.535 by 12:59 on the MU mark. The MU
+position is still open and is excluded from the engine's sizing basis.
 
 ## What is unfinished
 

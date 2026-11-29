@@ -207,6 +207,14 @@ ANT's mark drifting between snapshots, not a different fee.
 commission — only the `hold` reservation. Commission is charged **on fill, not on
 submission**.
 
+> **Correction, 2026-11-29.** True when written, before 10:25 ET, and false for
+> the rest of the session: 3128955 **filled at 10:25:18** at 709.50 and was
+> flattened by 3129367 at 706.425 — a $5.065 realised loss including fees. The
+> six-fill cash path it belongs to, and the corrected $7.23 probe cost, are in
+> `docs/RESULTS.md` §2. The statement it was written to support — commission is
+> charged on fill, not submission — still stands: the order carried only a
+> `hold` reservation for one hour and thirty-five minutes.
+
 ### Consequences
 
 - **Pre-trade cost is exact, not estimated.** Because the fee is reserved in `hold` at
@@ -229,7 +237,7 @@ submission**.
 
 ### Aggressive limits fill at prevailing market, not at the limit
 
-Four fills, every one improved on its limit price:
+Six fills, every one improved on its limit price:
 
 | Order | Side | Limit | Fill | Improvement |
 |---|---|---|---|---|
@@ -237,6 +245,12 @@ Four fills, every one improved on its limit price:
 | 3128956 SPY | sell | 715.300 | 715.655 | **+0.355** |
 | 3128921 ANT | buy | 91.761 | 91.640 | +0.121 |
 | 3128965 ANT | sell | 91.620 | 91.625 | +0.005 |
+| 3128955 SPY | buy | 709.500 | 709.500 | 0.000 (implied by balance) |
+| 3129367 SPY | sell | 704.850 | 706.425 | **+1.575** |
+
+The last two are the Session 00 order and its late-session flatten; 3128955's
+fill price is fixed by the balance path (710.490 = 709.50 + 0.99), not read
+from a raw response.
 
 The limit functions as a cap/floor only. A limit priced through the book does not
 pay the limit — it pays the market.

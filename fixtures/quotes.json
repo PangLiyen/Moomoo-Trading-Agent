@@ -1,27 +1,27 @@
 {
   "US.SPY": {
-    "bid": 717.12,
-    "ask": 717.14,
+    "bid": 753.43,
+    "ask": 753.45,
     "book_age_seconds": 5.0
   },
   "US.QQQ": {
-    "bid": 646.73,
-    "ask": 646.75,
+    "bid": 679.91,
+    "ask": 679.93,
     "book_age_seconds": 5.0
   },
   "US.IWM": {
-    "bid": 264.97,
-    "ask": 264.99,
+    "bid": 277.47,
+    "ask": 277.49,
     "book_age_seconds": 5.0
   },
   "US.XLF": {
-    "bid": 55.59,
-    "ask": 55.61,
+    "bid": 58.51,
+    "ask": 58.52,
     "book_age_seconds": 5.0
   },
   "US.XLE": {
-    "bid": 60.93,
-    "ask": 60.95,
+    "bid": 64.8,
+    "ask": 64.82,
     "book_age_seconds": 5.0
   }
 }

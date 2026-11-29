@@ -37,21 +37,24 @@ python3 tools/verify_chain.py
 ```
 
 `./tools/demo.sh` uses the committed fixtures under `fixtures/` — real bars for
-2026-11-13..19 sliced from `analysis/archive/`, a synthetic account snapshot
-for 5832647, and quotes derived from the 15:50 ET closes and labelled as
-derived (`fixtures/README.md`). It prints:
+the 2026-11-13 session sliced from `analysis/archive/`, a synthetic account
+snapshot for 5832647, and quotes derived from that session's 15:50 close and
+labelled as derived (`fixtures/README.md`). It prints:
 
 ```
-REGIME SPY 717.13 vs SMA60 722.0821 -> BLOCKED
+REGIME SPY 753.44 vs SMA60 751.9132 -> OK
 OBSERVE-ONLY  entries disabled: no demonstrated edge on train or test, gross or net; holdout observation only
-... five symbols: no setup (failing conditions named)
+... five symbols: no setup (dislocated_below_sma20, ask_below_threshold, ...)
 COVERAGE COVERED: 1 of 1 slots, 0 gap(s), longest 0s
 ledger: 14 records, intact=True, tip=<16 hex chars>...
 ```
 
-and exits 0. The fixture ledger's tip depends on the commit hash pinned in its
-genesis record, so it changes when the repository does; the live ledger's 152
-records and their tip do not. Output goes to a temporary directory;
+and exits 0. This is the shape of the live 2026-11-23 record — regime passing,
+every refusal coming from the entry conditions — with one difference the
+output states itself: the fixture cycle is at 15:50, so `within_entry_window`
+is also false. The fixture ledger's tip depends on the commit hash pinned in
+its genesis record, so it changes when the repository does; the live ledger's
+152 records and their tip do not. Output goes to a temporary directory;
 `DEMO_KEEP=1` keeps it.
 
 ## Regenerate the dashboard

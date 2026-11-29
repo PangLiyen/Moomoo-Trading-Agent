@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +26,13 @@ from engine.timeutil import epoch_ms_to_et  # noqa: E402
 
 SYMBOLS = ("SPY", "QQQ", "IWM", "XLF", "XLE")
 FIRST_DAY = "2026-11-13"
-CYCLE_ET = "2026-11-19 15:50:00"
+# 15:50 ET on 11-13: SPY 753.44 is above its SMA60 (751.91), so the regime gate
+# passes and all five refusals are entry conditions -- the shape the live
+# 2026-11-23 record has. It is also the only archive session that closes with
+# SPY above SMA60: 11-16..11-19 all close below it, and a 15:50 cycle there
+# blocks at the regime gate before any symbol is evaluated. Ending at 15:50
+# also makes the cycle a flat-by cycle, which writes the coverage record.
+CYCLE_ET = "2026-11-13 15:50:00"
 
 
 def rows_of(path: Path) -> list[dict]:
@@ -40,24 +46,26 @@ def main() -> int:
     bars_dir = ROOT / "fixtures" / "bars"
     bars_dir.mkdir(parents=True, exist_ok=True)
     quotes: dict[str, dict] = {}
-    last_close_1550: dict[str, float] = {}
+    cycle_dt = datetime.strptime(CYCLE_ET, "%Y-%m-%d %H:%M:%S")
+    last_close: dict[str, float] = {}
 
     for sym in SYMBOLS:
         rows = rows_of(ROOT / "analysis" / "archive" / f"bars_US_{sym}_full.json")
         keep = [r for r in rows
-                if epoch_ms_to_et(int(r["time_key"])).date().isoformat() >= FIRST_DAY]
-        out = bars_dir / f"live_{sym}_2026-11-19.json"
+                if epoch_ms_to_et(int(r["time_key"])).date().isoformat() >= FIRST_DAY
+                and epoch_ms_to_et(int(r["time_key"])).replace(tzinfo=None) <= cycle_dt]
+        out = bars_dir / f"live_{sym}_{CYCLE_ET[:10]}.json"
         out.write_text(json.dumps(keep, indent=1), encoding="utf-8")
         for r in keep:
-            if epoch_ms_to_et(int(r["time_key"])).strftime("%H:%M") == "15:50":
-                last_close_1550[sym] = float(r["close"])
+            if epoch_ms_to_et(int(r["time_key"])).strftime("%H:%M") == CYCLE_ET[11:16]:
+                last_close[sym] = float(r["close"])
         print(f"{out.relative_to(ROOT)}  {len(keep)} bars")
 
-    missing = [s for s in SYMBOLS if s not in last_close_1550]
+    missing = [s for s in SYMBOLS if s not in last_close]
     if missing:
-        raise SystemExit(f"no 15:50 bar for {missing}")
+        raise SystemExit(f"no {CYCLE_ET[11:16]} bar for {missing}")
 
-    for sym, close in last_close_1550.items():
+    for sym, close in last_close.items():
         quotes[f"US.{sym}"] = {
             "bid": round(close - 0.01, 2),
             "ask": round(close + 0.01, 2),
@@ -73,10 +81,11 @@ def main() -> int:
         "hold": 0.0,
         "market_value": 0.0,
     }
+    capture = (cycle_dt - timedelta(seconds=5)).strftime("%Y-%m-%d %H:%M:%S")
     files = {
         "account.json": account,
         "positions.json": {},
-        "orders.json": {"captured_at_et": "2026-11-19 15:49:55", "order_ids": []},
+        "orders.json": {"captured_at_et": capture, "order_ids": []},
         "quotes.json": quotes,
         "cycle.json": {"now_et": CYCLE_ET},
     }
@@ -85,7 +94,7 @@ def main() -> int:
         p.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         print(f"fixtures/{name}")
     print(f"cycle clock pinned to {CYCLE_ET} ET; quotes are close +- 0.01, "
-          f"book_age 5s, derived from the 15:50 bar")
+          f"book_age 5s, derived from the {CYCLE_ET[11:16]} bar")
     return 0
 
 
